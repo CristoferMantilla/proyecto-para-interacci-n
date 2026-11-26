@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-linen-50 font-body text-ink-900 antialiased leading-[1.5];
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display leading-[1.2];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Interactive handmade llama hero */
+.llama-3d-stage {
+  cursor: grab;
+  perspective: 1100px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.llama-3d-stage.is-dragging { cursor: grabbing; }
+.llama-3d-object {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 180ms ease-out;
+}
+.llama-3d-stage.is-dragging .llama-3d-object { transition: none; }
+.llama-3d-stage.is-idle .llama-3d-object {
+  animation: llama-float 5s ease-in-out infinite;
+}
+.llama-3d-side { transform: translateZ(-24px); }
+@keyframes llama-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+@media (max-width: 1023px) {
+  .llama-3d-stage { max-width: 410px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .llama-3d-stage.is-idle .llama-3d-object { animation: none; }
+}
