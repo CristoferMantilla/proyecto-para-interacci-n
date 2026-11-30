@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import Llama3D from '@/components/Llama3D';
 
 const STATS = [
   { value: '100%', label: 'Hecho a mano' },
@@ -7,35 +7,6 @@ const STATS = [
 ];
 
 export default function Hero() {
-  const [rotation, setRotation] = useState({ x: -3, y: -12 });
-  const [dragging, setDragging] = useState(false);
-  const [interacted, setInteracted] = useState(false);
-  const pointer = useRef({ x: 0, y: 0, rotationX: 0, rotationY: 0 });
-
-  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    pointer.current = {
-      x: event.clientX,
-      y: event.clientY,
-      rotationX: rotation.x,
-      rotationY: rotation.y,
-    };
-    event.currentTarget.setPointerCapture(event.pointerId);
-    setDragging(true);
-    setInteracted(true);
-  };
-
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragging) return;
-    const dx = event.clientX - pointer.current.x;
-    const dy = event.clientY - pointer.current.y;
-    setRotation({
-      y: pointer.current.rotationY + dx * 0.62,
-      x: Math.max(-18, Math.min(18, pointer.current.rotationX - dy * 0.22)),
-    });
-  };
-
-  const stopDragging = () => setDragging(false);
-
   return (
     <section
       id="inicio"
@@ -86,32 +57,8 @@ export default function Hero() {
         <div className="relative mx-auto flex w-full max-w-[620px] items-center justify-center py-2 lg:py-0">
           <div className="pointer-events-none absolute bottom-[7%] left-[12%] right-[12%] h-12 rounded-[50%] bg-[#75634d]/25 blur-2xl" />
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-[min(78vw,520px)] w-[min(78vw,520px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#a28b6b]/20" />
-          <div
-            className={`llama-3d-stage relative z-10 flex aspect-[0.82] w-full max-w-[480px] touch-none select-none items-center justify-center ${dragging ? 'is-dragging' : ''} ${!interacted ? 'is-idle' : ''}`}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={stopDragging}
-            onPointerCancel={stopDragging}
-            onLostPointerCapture={stopDragging}
-            role="img"
-            aria-label="Llama artesanal tejida a mano. Arrastra para girarla."
-          >
-            <div
-              className="llama-3d-object relative flex h-full w-full items-center justify-center"
-              style={{ transform: `perspective(1100px) rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)` }}
-            >
-              <div className="llama-3d-side absolute inset-y-[9%] left-[13%] right-[13%] rounded-[48%] bg-[#b9a78c]/10 blur-xl" />
-              <img
-                src="/img/llama-3d.png"
-                alt=""
-                draggable={false}
-                className="relative z-10 h-[94%] max-w-full object-contain drop-shadow-[0_28px_22px_rgba(48,39,27,0.20)]"
-              />
-              <div className="pointer-events-none absolute bottom-[5%] left-1/2 h-5 w-[54%] -translate-x-1/2 rounded-[50%] bg-[#554633]/20 blur-lg" />
-            </div>
-          </div>
-          <div className="pointer-events-none absolute bottom-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/70 bg-white/65 px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-700 shadow-sm backdrop-blur-sm">
-            {dragging ? 'Suelta para explorar' : '↔ Arrastra con el mouse para girar'}
+          <div className="relative z-10">
+            <Llama3D />
           </div>
         </div>
       </div>
