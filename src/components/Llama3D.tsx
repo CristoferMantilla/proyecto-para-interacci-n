@@ -7,7 +7,7 @@ const GLB_URL = '/img/llama-3d.glb';
 
 function LlamaModel({ onInteract }: { onInteract: () => void }) {
   const groupRef = useRef<THREE.Group>(null);
-  const gltf = useGLTF(GLB_URL);
+  const gltf = useGLTF(GLB_URL, true);
 
   useFrame((_, delta) => {
     if (groupRef.current && !groupRef.current!.userData.interacted) {
