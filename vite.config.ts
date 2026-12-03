@@ -11,6 +11,6 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    exclude: ['lucide-react', 'three', '@react-three/fiber', '@react-three/drei'],
+    exclude: ['lucide-react'],
   },
 });
