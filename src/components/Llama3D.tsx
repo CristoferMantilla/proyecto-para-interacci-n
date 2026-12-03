@@ -1,6 +1,7 @@
-import { Suspense, useRef, useState, useEffect } from 'react';
+import { Suspense, useRef, useState, useEffect, useCallback } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, useGLTF, Environment, ContactShadows, Center } from '@react-three/drei';
+import { Plus, Minus } from 'lucide-react';
 import * as THREE from 'three';
 
 const GLB_URL = '/img/llama-3d.glb';
@@ -48,6 +49,22 @@ function hasGLBFile(): Promise<boolean> {
 export default function Llama3D() {
   const [glbAvailable, setGlbAvailable] = useState<boolean | null>(null);
   const [interacted, setInteracted] = useState(false);
+  const controlsRef = useRef<React.ComponentRef<typeof OrbitControls> | null>(null);
+
+  const zoom = useCallback((direction: number) => {
+    const controls = controlsRef.current;
+    if (!controls) return;
+    const camera = controls.object as THREE.PerspectiveCamera;
+    const dir = new THREE.Vector3().subVectors(camera.position, controls.target);
+    const newDistance = THREE.MathUtils.clamp(
+      dir.length() + direction * 0.4,
+      1.2,
+      4.5,
+    );
+    dir.setLength(newDistance);
+    camera.position.copy(controls.target).add(dir);
+    controls.update();
+  }, []);
 
   useEffect(() => {
     hasGLBFile().then(setGlbAvailable);
@@ -104,8 +121,13 @@ export default function Llama3D() {
         />
 
         <OrbitControls
+          ref={controlsRef}
           enablePan={false}
-          enableZoom={false}
+          enableZoom
+          minZoom={0.5}
+          maxZoom={3}
+          minDistance={1.2}
+          maxDistance={4.5}
           minPolarAngle={Math.PI / 2.6}
           maxPolarAngle={Math.PI / 1.9}
           autoRotate={!interacted}
@@ -113,6 +135,25 @@ export default function Llama3D() {
           target={[0, 0, 0]}
         />
       </Canvas>
+
+      <div className="absolute right-3 top-3 z-20 flex flex-col gap-2">
+        <button
+          type="button"
+          onClick={() => zoom(-1)}
+          aria-label="Acercar la llama"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-900/15 bg-white/80 text-ink-900 shadow-sm backdrop-blur-sm transition hover:bg-white hover:shadow"
+        >
+          <Plus className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          onClick={() => zoom(1)}
+          aria-label="Alejar la llama"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-900/15 bg-white/80 text-ink-900 shadow-sm backdrop-blur-sm transition hover:bg-white hover:shadow"
+        >
+          <Minus className="h-5 w-5" />
+        </button>
+      </div>
 
       <div className="pointer-events-none absolute bottom-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/70 bg-white/65 px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-700 shadow-sm backdrop-blur-sm">
         {interacted ? 'Sigue girando para explorar' : 'Arrastra con el mouse para girar'}
