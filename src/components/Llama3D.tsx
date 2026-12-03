@@ -38,7 +38,10 @@ function LoadingFallback() {
 
 function hasGLBFile(): Promise<boolean> {
   return fetch(GLB_URL, { method: 'HEAD' })
-    .then((res) => res.ok)
+    .then((res) => {
+      const type = res.headers.get('content-type') ?? '';
+      return res.ok && !type.includes('text/html');
+    })
     .catch(() => false);
 }
 
