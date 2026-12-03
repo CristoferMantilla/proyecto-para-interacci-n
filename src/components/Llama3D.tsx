@@ -81,7 +81,7 @@ export default function Llama3D() {
       style={{ cursor: 'grab' }}
     >
       <Canvas
-        camera={{ position: [0, 0.4, 3], fov: 45 }}
+        camera={{ position: [0, 0.4, 2.2], fov: 45 }}
         gl={{ alpha: true, antialias: true }}
         onPointerDown={(e) => { (e.target as HTMLElement).style.cursor = 'grabbing'; setInteracted(true); }}
         onPointerUp={(e) => { (e.target as HTMLElement).style.cursor = 'grab'; }}
