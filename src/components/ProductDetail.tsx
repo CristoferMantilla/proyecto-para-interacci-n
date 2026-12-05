@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, Check, Minus, Plus } from 'lucide-react';
-import ProductImage from '@/components/ProductImage';
+import Model3DViewer from '@/components/Model3DViewer';
 import { MAX_CART_QUANTITY } from '@/data/business';
 import { formatSoles } from '@/lib/format';
 import { useCart } from '@/hooks/useCart';
@@ -45,7 +45,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
 
         <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="group aspect-[4/5] overflow-hidden rounded-3xl bg-linen-100 shadow-xl shadow-ink-900/10 lg:sticky lg:top-28 lg:self-start">
-            <ProductImage src={product.image} alt={product.name} loading="eager" />
+            <Model3DViewer imageSrc={product.image} alt={product.name} />
           </div>
 
           <div className="flex flex-col">
